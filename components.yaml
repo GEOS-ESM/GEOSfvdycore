@@ -5,7 +5,7 @@ GEOSfvdycore:
 env:
   local: ./@env
   remote: ../ESMA_env.git
-  tag: v5.25.2
+  tag: v5.28.0
   develop: main
 
 cmake:
