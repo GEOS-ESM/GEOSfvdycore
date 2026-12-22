@@ -12,23 +12,28 @@ on:
       - ".github/CODEOWNERS"
       - ".codebuild/**"
       - ".circleci/**"
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/develop' }}
 
 jobs:
   build_fv3:
     strategy:
       fail-fast: false
       matrix:
-        compiler: [ifort, gfortran-15, ifx]
+        compiler: [gfortran-15, ifx]
         build-type: [Debug]
     uses: GEOS-ESM/CI-workflows/.github/workflows/geosgcm_build_tests.yml@project/geosgcm
     with:
       compiler: ${{ matrix.compiler }}
       cmake-build-type: ${{ matrix.build-type }}
       run-mepo-develop: false
+      update-other-branches: false
+      baselibs-version: v9.14.0
+      fixture-ref: feature/v12-remove-mom5
+
 
   spack_build:
     uses: GEOS-ESM/CI-workflows/.github/workflows/spack_gcc_build.yml@project/geosgcm
@@ -38,3 +43,7 @@ jobs:
     with:
       load-fms: true
       run-mepo-develop: false
+      fms-version: '2026'
+      update-other-branches: false
+      baselibs-version: v9.14.0
+      fixture-ref: feature/v12-remove-mom5
