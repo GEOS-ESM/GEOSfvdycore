@@ -16,12 +16,12 @@ parameters:
 
 # Anchors to prevent forgetting to update a version
 os_version: &os_version ubuntu24
-baselibs_version: &baselibs_version v8.34.0
+baselibs_version: &baselibs_version v9.14.0
 bcs_version: &bcs_version v12.0.0
 tag_build_arg_name: &tag_build_arg_name fv3version
 
 orbs:
-  ci: geos-esm/circleci-tools@5
+  ci: geos-esm/circleci-tools@6
 
 workflows:
   build-test:
@@ -34,11 +34,12 @@ workflows:
             - docker-hub-creds
           matrix:
             parameters:
-              compiler: [gfortran, ifort, ifx]
+              compiler: [gfortran, ifx]
               fv_precision: ["R4", "R8"]
           baselibs_version: *baselibs_version
           repo: GEOSfvdycore
           mepodevelop: false
+          fixture_branch: feature/v12-remove-mom5
           persist_workspace: true # Needs to be true to run fv3/gcm experiment, costs extra
 
       # Run FV3 standalone
@@ -48,7 +49,7 @@ workflows:
             - docker-hub-creds
           matrix:
             parameters:
-              compiler: [gfortran, ifort, ifx]
+              compiler: [gfortran, ifx]
               fv_precision: ["R4", "R8"]
           baselibs_version: *baselibs_version
           requires:
@@ -60,24 +61,6 @@ workflows:
     when:
       equal: [ "release", << pipeline.parameters.GHA_Event >> ]
     jobs:
-      - ci/publish_docker:
-          filters:
-            tags:
-              only: /^v.*$/
-          name: publish-ifort-docker-image
-          context:
-            - docker-hub-creds
-            - ghcr-creds
-          os_version: *os_version
-          baselibs_version: *baselibs_version
-          container_name: geosfvdycore
-          mpi_name: intelmpi
-          mpi_version: "2021.13"
-          compiler_name: ifort
-          compiler_version: "2021.13"
-          image_name: geos-env
-          tag_build_arg_name: *tag_build_arg_name
-          resource_class: xlarge
       - ci/publish_docker:
           filters:
             tags:
