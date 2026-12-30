@@ -13,7 +13,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Update `components.yaml` for FMS 2026 support
+  - ESMA_env v5.28.0 → v6.16.0
+  - ESMA_cmake v4.54.0 → v5.28.0
+  - GMAO_Shared v3.0.4 → v3.0.6
+  - MAPL v2.74.0 → v2.75.0
+  - FVdycoreCubed_GridComp v3.1.1 → `feature/v12-fms2025-useifdef`
+  - fvdycore geos/v3.1.0 → `feature/v12-fms2025-useifdef`
+- Update CircleCI (`.circleci/config.yml`)
+  - `baselibs_version` v8.34.0 → v9.14.0
+  - `geos-esm/circleci-tools` orb v5 → v6
+  - Set `fixture_branch` to `feature/v12-remove-mom5`
+- Update GitHub Actions (`.github/workflows/workflow.yml`)
+  - Add `workflow_dispatch` trigger and avoid cancelling `develop` runs
+  - Set `baselibs-version: v9.14.0`, `fixture-ref: feature/v12-remove-mom5`, `update-other-branches: false`, and `fms-version: '2026'` (in `spack_build`)
+
 ### Removed
+
+- Remove `ifort` from CircleCI and GitHub Actions build matrices and the `publish-ifort-docker-image` CircleCI job (moving to `ifx`)
 
 ### Deprecated
 
